@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script>(function(){try{var s=localStorage.getItem("hub-theme");if(s)document.documentElement.setAttribute("data-theme",s)}catch(e){}})();</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -316,7 +316,7 @@ details.ans p,details.ans li{font-size:13.5px;color:var(--ink-soft)}
 ol.st{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink-soft)}ol.st li{margin:5px 0}
 .fin{margin-top:8px;padding:8px 12px;background:var(--accent-wash);border-left:3px solid var(--accent);font-size:13.5px;color:var(--ink)}
 .qtext{font-size:14px;color:var(--ink);margin:0}
-.tablewrap table{min-width:0}</style><style id="hubtheme-css">#hubtheme{position:fixed;right:14px;bottom:14px;z-index:99999;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:9px 13px;border-radius:999px;border:1px solid rgba(128,128,128,.55);background:rgba(128,128,128,.18);color:inherit;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}@media print{#hubtheme{display:none!important}}</style></head>
+.tablewrap table{min-width:0}</style></head>
 <body>
 <div class="mast"><div class="sheet"><div class="inner"><div><p class="eyebrow">Fundamentals of Computer Organization and Architecture &middot; Module 3 &middot; study pack</p><h1 style="font-size:clamp(34px,5.4vw,60px)">Central processing unit</h1></div><div class="colophon"><b>FCOA</b><br>14 theory questions<br>10 practice problems<br>SY AIDS &middot; Semester III</div></div><p class="standfirst">Detailed notes on CPU organisation, the instruction cycle, micro-operations, hardwired and microprogrammed control, RISC vs CISC, pipelining and hazards; then 14 theory questions and 10 solved practice problems.</p></div></div>
 <div class="sheet">
@@ -364,6 +364,8 @@ ol.st{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink-soft)}ol
 <p>Total time = (5 + 100 − 1)τ = <strong>104τ</strong> versus 500τ unpipelined. Speedup = 500/104 = <strong>4.81</strong>; efficiency = 96.2%.</p></div>
 <div class="plate"><div class="plate-head"><span class="ref">3.12</span><h3>Pipeline hazards</h3></div><p>A <strong>hazard</strong> stops the next instruction from executing in its designated clock cycle.</p><div class="tablewrap"><table><thead><tr><th>Hazard</th><th>Cause</th><th>Example</th><th>Solutions</th></tr></thead><tbody><tr><td>Structural (resource)</td><td>Two instructions need the same hardware at once</td><td>Single memory for instruction fetch and data access</td><td>Duplicate resources (separate I/D caches), stall</td></tr><tr><td>Data</td><td>An instruction needs a result not yet produced (RAW; also WAR, WAW)</td><td>ADD R1,R2,R3 then SUB R4,R1,R5</td><td>Forwarding/bypassing, stalls (bubbles), compiler reordering</td></tr><tr><td>Control (branch)</td><td>The next instruction depends on a branch outcome</td><td>BEQ followed by fetched instructions</td><td>Branch prediction (static/dynamic), delayed branch, prefetch target, loop buffer</td></tr></tbody></table></div>
 </div>
+<div class="plate"><div class="plate-head"><span class="ref">3.13</span><h3>CPU datapath</h3></div><p style="margin-top:0">The <strong>datapath</strong> is the hardware that actually moves and processes data inside the CPU; the control unit only tells it what to do.</p><p>For <strong>R3 ← R1 + R2</strong>: control signals put R1 and R2 on the ALU inputs, select ADD, and load the ALU output into R3.</p><ul><li><strong>Registers / register file</strong>: supply operands and hold results</li><li><strong>ALU</strong>: arithmetic, logic and comparisons</li><li><strong>Internal buses</strong>: paths between registers and ALU</li><li><strong>Multiplexers (MUX)</strong>: choose which input reaches a unit</li><li><strong>Control signals</strong>: from the CU; decide every transfer and ALU operation</li></ul></div>
+<div class="plate"><div class="plate-head"><span class="ref">3.14</span><h3>Branch prediction, stalls and flushing</h3></div><p style="margin-top:0"><strong>Branch prediction</strong> guesses taken/not-taken so fetching can continue without waiting. <strong>Static</strong>: fixed rule (always taken / not taken, backward-taken-forward-not). <strong>Dynamic</strong>: uses past behaviour (1-bit or 2-bit saturating counters, branch history table).</p><p>On a <strong>misprediction</strong> the wrongly fetched instructions are <strong>flushed</strong> (discarded), PC is loaded with the correct target and the pipeline refills, costing a penalty of several cycles.</p><ul><li><strong>Stall</strong>: pause an instruction (insert a bubble) until data/resource is ready</li><li><strong>Flush</strong>: throw away wrong-path instructions after a mispredicted branch</li><li><strong>Forwarding</strong> removes most RAW stalls, but a <strong>load-use</strong> hazard still needs one stall</li><li><strong>Delayed branch</strong>: compiler fills the slot after a branch with a useful instruction</li></ul></div>
 </div>
 </section>
 
@@ -415,4 +417,4 @@ ol.st{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink-soft)}ol
 </section>
 
 <footer><span>FCOA &mdash; Module 3 study pack</span><span style="display:flex;gap:26px"><a href="pack-2.html">&larr; Pack 2</a><a href="./">All modules</a><a href="pack-4.html">Pack 4 &rarr;</a></span></footer>
-</div><button id="hubtheme" type="button">Dark / light</button><script>(function(){var b=document.getElementById("hubtheme"),r=document.documentElement;b.onclick=function(){var d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);var n=d?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("hub-theme",n)}catch(e){}}})();</script></body></html>
+</div></body></html>
